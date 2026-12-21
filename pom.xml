@@ -10,11 +10,12 @@
 	</parent>
 	<groupId>com.uniflow</groupId>
 	<artifactId>uniflow</artifactId>
-	<version>0.1.0</version>
+	<version>1.1.0</version>
 	<name>uniflow</name>
 	<description>UniFlow - Gestion des étudiants et des formations</description>
 	<properties>
 		<java.version>21</java.version>
+		<tomcat.version>10.1.63</tomcat.version>
 	</properties>
 	<dependencies>
 		<dependency>

@@ -13,6 +13,6 @@ public class OpenApiConfig {
         return new OpenAPI().info(new Info()
                 .title("UniFlow API")
                 .description("Gestion des étudiants, des formations et des inscriptions")
-                .version("0.1.0"));
+                .version("1.1.0"));
     }
 }
