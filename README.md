@@ -1,5 +1,7 @@
 # UniFlow
 
+[![CI](https://github.com/AhamriTarek/uniflow/actions/workflows/ci.yml/badge.svg)](https://github.com/AhamriTarek/uniflow/actions/workflows/ci.yml)
+
 Gestion des étudiants et des formations (projet final DevOps).
 
 ## Fonctionnalités
