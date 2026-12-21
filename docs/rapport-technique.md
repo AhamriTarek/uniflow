@@ -48,3 +48,9 @@
 - Releases : v0.1.0, v0.2.0, v1.0.0
 - Paquet : https://github.com/AhamriTarek/uniflow/pkgs/container/uniflow
 - Captures : `docs/captures/README.md`
+
+## 6. Versions et emplacement des livrables
+
+- **v1.0.0** est la première release posée sur `main` (Kubernetes + CI/CD). Le tag n'est ni déplacé ni supprimé.
+- La PR #25 (affichage de la version 1.1.0) avait été fusionnée dans `develop` **avant** cette release : l'image `1.0.0` publiée sur GHCR contient donc déjà le code 1.1.0. Aucun tag `v1.1.0` n'a été posé.
+- Les captures d'écran et ce rapport final sont sur la branche **`develop`**, pas sur `main` : https://github.com/AhamriTarek/uniflow/tree/develop/docs/captures
