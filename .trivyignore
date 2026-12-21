@@ -1,0 +1,5 @@
+# CVE CRITICAL dont Trivy ne propose de correctif que dans Spring Framework 7.0.9 (Spring Boot 4),
+# sans backport dans la branche 6.2 utilisée par Spring Boot 3.5 : non corrigeables sans migration majeure.
+# Fonctionnalités concernées non utilisées par UniFlow (vue XSLT, Server-Sent Events). À réexaminer à chaque mise à jour de Spring Boot.
+CVE-2026-47884
+CVE-2026-47890
