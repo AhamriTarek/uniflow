@@ -1,5 +1,6 @@
 package com.uniflow.controller;
 
+import com.uniflow.dto.EtudiantResponse;
 import com.uniflow.dto.FormationRequest;
 import com.uniflow.dto.FormationResponse;
 import com.uniflow.service.FormationService;
@@ -27,6 +28,11 @@ public class FormationController {
     @GetMapping("/{id}")
     public FormationResponse obtenir(@PathVariable Long id) {
         return FormationResponse.de(service.trouver(id));
+    }
+
+    @GetMapping("/{id}/etudiants")
+    public List<EtudiantResponse> etudiants(@PathVariable Long id) {
+        return service.etudiantsInscrits(id).stream().map(EtudiantResponse::de).toList();
     }
 
     @PostMapping

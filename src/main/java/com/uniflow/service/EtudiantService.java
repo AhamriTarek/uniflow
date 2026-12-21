@@ -4,7 +4,9 @@ import com.uniflow.dto.EtudiantRequest;
 import com.uniflow.entity.Etudiant;
 import com.uniflow.exception.ConflitException;
 import com.uniflow.exception.RessourceIntrouvableException;
+import com.uniflow.entity.StatutInscription;
 import com.uniflow.repository.EtudiantRepository;
+import com.uniflow.repository.InscriptionRepository;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,14 +16,22 @@ import org.springframework.transaction.annotation.Transactional;
 public class EtudiantService {
 
     private final EtudiantRepository repository;
+    private final InscriptionRepository inscriptions;
 
-    public EtudiantService(EtudiantRepository repository) {
+    public EtudiantService(EtudiantRepository repository, InscriptionRepository inscriptions) {
         this.repository = repository;
+        this.inscriptions = inscriptions;
     }
 
     @Transactional(readOnly = true)
-    public List<Etudiant> lister(String nom) {
-        if (nom == null || nom.isBlank()) {
+    public List<Etudiant> lister(String nom, String formation) {
+        boolean avecNom = nom != null && !nom.isBlank();
+        if (formation != null && !formation.isBlank()) {
+            return inscriptions.findEtudiantsByTitreFormation(formation.trim(), StatutInscription.ANNULEE).stream()
+                    .filter(e -> !avecNom || e.getNom().toLowerCase().contains(nom.trim().toLowerCase()))
+                    .toList();
+        }
+        if (!avecNom) {
             return repository.findAll();
         }
         return repository.findByNomContainingIgnoreCaseOrderByNomAscPrenomAsc(nom.trim());
