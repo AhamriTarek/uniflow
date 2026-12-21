@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniFlow — Étudiants</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: #1f2937; }
+  h1 { color: #1d4ed8; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
+  th, td { border-bottom: 1px solid #e5e7eb; padding: .5rem; text-align: left; }
+  form { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+  label { display: flex; flex-direction: column; font-size: .9rem; }
+  input { padding: .4rem; }
+  button { grid-column: span 2; padding: .6rem; background: #1d4ed8; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+  #message { margin: 1rem 0; padding: .5rem; border-radius: 4px; display: none; }
+  .ok { background: #dcfce7; } .ko { background: #fee2e2; }
+</style>
+</head>
+<body>
+<h1>UniFlow — Étudiants</h1>
+<p><a href="/swagger-ui.html">Documentation de l'API (Swagger)</a></p>
+<div id="message"></div>
+<table>
+  <thead><tr><th>Nom</th><th>Prénom</th><th>Email</th><th>Naissance</th></tr></thead>
+  <tbody id="liste"></tbody>
+</table>
+<h2>Ajouter un étudiant</h2>
+<form id="formulaire">
+  <label>Nom <input name="nom" required></label>
+  <label>Prénom <input name="prenom" required></label>
+  <label>Email <input name="email" type="email" required></label>
+  <label>Date de naissance <input name="dateNaissance" type="date" required></label>
+  <button type="submit">Ajouter</button>
+</form>
+<script>
+const liste = document.getElementById('liste');
+const message = document.getElementById('message');
+
+function afficher(texte, ok) {
+  message.textContent = texte;
+  message.className = ok ? 'ok' : 'ko';
+  message.style.display = 'block';
+}
+
+function cellule(tr, texte) {
+  const td = document.createElement('td');
+  td.textContent = texte;
+  tr.appendChild(td);
+}
+
+async function charger() {
+  const r = await fetch('/api/etudiants');
+  const etudiants = await r.json();
+  liste.replaceChildren();
+  for (const e of etudiants) {
+    const tr = document.createElement('tr');
+    [e.nom, e.prenom, e.email, e.dateNaissance].forEach(v => cellule(tr, v));
+    liste.appendChild(tr);
+  }
+}
+
+document.getElementById('formulaire').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const donnees = Object.fromEntries(new FormData(ev.target));
+  const r = await fetch('/api/etudiants', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(donnees)
+  });
+  if (r.ok) { afficher('Étudiant ajouté', true); ev.target.reset(); charger(); }
+  else { const err = await r.json(); afficher(err.message, false); }
+});
+
+charger();
+</script>
+</body>
+</html>
