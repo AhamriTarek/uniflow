@@ -98,6 +98,10 @@ mvn verify                        # tests unitaires, repositories, intégration 
 
 Le workflow `.github/workflows/ci.yml` enchaîne `build-test` (mvn verify, artefacts JaCoCo et Surefire), `docker` (build, scan Trivy, push GHCR `sha-<commit>` et version sur `main` et les tags `v*`) et `deploy-k8s` (Minikube éphémère, smoke tests).
 
+## Captures d'écran
+
+Voir [docs/captures/README.md](docs/captures/README.md) : pages GitHub, Swagger, tests, Docker et Kubernetes.
+
 ## Workflow Git
 
 Branches `feature/UNIFLOW-<n>-<description>` → PR vers `develop` (revue par un coéquipier, CI verte) → PR `develop` vers `main`. Tickets : [docs/backlog.md](docs/backlog.md).
