@@ -1,0 +1,58 @@
+package com.uniflow.service;
+
+import com.uniflow.dto.EtudiantRequest;
+import com.uniflow.entity.Etudiant;
+import com.uniflow.exception.ConflitException;
+import com.uniflow.exception.RessourceIntrouvableException;
+import com.uniflow.repository.EtudiantRepository;
+import java.util.List;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+@Transactional
+public class EtudiantService {
+
+    private final EtudiantRepository repository;
+
+    public EtudiantService(EtudiantRepository repository) {
+        this.repository = repository;
+    }
+
+    @Transactional(readOnly = true)
+    public List<Etudiant> lister(String nom) {
+        if (nom == null || nom.isBlank()) {
+            return repository.findAll();
+        }
+        return repository.findByNomContainingIgnoreCaseOrderByNomAscPrenomAsc(nom.trim());
+    }
+
+    @Transactional(readOnly = true)
+    public Etudiant trouver(Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new RessourceIntrouvableException("Étudiant introuvable : id " + id));
+    }
+
+    public Etudiant creer(EtudiantRequest req) {
+        if (repository.existsByEmailIgnoreCase(req.email())) {
+            throw new ConflitException("Un étudiant avec l'email " + req.email() + " existe déjà");
+        }
+        return repository.save(new Etudiant(req.nom(), req.prenom(), req.email(), req.dateNaissance()));
+    }
+
+    public Etudiant modifier(Long id, EtudiantRequest req) {
+        Etudiant e = trouver(id);
+        if (repository.existsByEmailIgnoreCaseAndIdNot(req.email(), id)) {
+            throw new ConflitException("Un étudiant avec l'email " + req.email() + " existe déjà");
+        }
+        e.setNom(req.nom());
+        e.setPrenom(req.prenom());
+        e.setEmail(req.email());
+        e.setDateNaissance(req.dateNaissance());
+        return repository.save(e);
+    }
+
+    public void supprimer(Long id) {
+        repository.delete(trouver(id));
+    }
+}
