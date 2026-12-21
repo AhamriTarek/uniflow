@@ -20,8 +20,9 @@ public class EtudiantController {
     }
 
     @GetMapping
-    public List<EtudiantResponse> lister(@RequestParam(required = false) String nom) {
-        return service.lister(nom).stream().map(EtudiantResponse::de).toList();
+    public List<EtudiantResponse> lister(@RequestParam(required = false) String nom,
+                                        @RequestParam(required = false) String formation) {
+        return service.lister(nom, formation).stream().map(EtudiantResponse::de).toList();
     }
 
     @GetMapping("/{id}")
