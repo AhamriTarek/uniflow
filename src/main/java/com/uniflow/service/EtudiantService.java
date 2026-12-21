@@ -64,5 +64,6 @@ public class EtudiantService {
 
     public void supprimer(Long id) {
         repository.delete(trouver(id));
+        repository.flush();
     }
 }
