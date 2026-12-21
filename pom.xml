@@ -15,6 +15,7 @@
 	<description>UniFlow - Gestion des étudiants et des formations</description>
 	<properties>
 		<java.version>21</java.version>
+		<tomcat.version>10.1.63</tomcat.version>
 	</properties>
 	<dependencies>
 		<dependency>
